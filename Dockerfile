@@ -1,9 +1,16 @@
-FROM python:3.8.5-slim-buster
+FROM python:3.11-slim-bookworm
 
 WORKDIR /app
 
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY . /app
 
-RUN pip install -r requirements.txt
+RUN python -m pip install --upgrade pip
 
-CMD ["python3", "app.py"]
+RUN pip install --no-cache-dir -r requirements.txt
+
+EXPOSE 5000
+
+CMD ["python", "flask_api/main.py"]
